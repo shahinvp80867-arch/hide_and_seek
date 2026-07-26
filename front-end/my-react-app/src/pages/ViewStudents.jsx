@@ -28,7 +28,7 @@ function ViewStudents() {
 
   const fetchStudents = async () => {
     try {
-      const response = await fetch('http://localhost:8000/api/students/');
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/students/`);
       if (!response.ok) throw new Error('Failed to fetch students');
       const data = await response.json();
       setStudents(data);
@@ -53,7 +53,7 @@ function ViewStudents() {
     if (!window.confirm('Are you sure you want to delete this student?')) return;
 
     try {
-      const response = await fetch(`http://localhost:8000/api/students/${id}/`, { method: 'DELETE' });
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/students/${id}/`, { method: 'DELETE' });
       if (response.ok) {
         setStudents(students.filter(s => s.id !== id));
         if (selectedStudent && selectedStudent.id === id) {
@@ -1084,3 +1084,4 @@ function ViewStudents() {
 }
 
 export default ViewStudents;
+

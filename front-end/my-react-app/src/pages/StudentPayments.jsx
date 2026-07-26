@@ -46,7 +46,7 @@ function StudentPayments() {
   const fetchData = async (isSilent = false) => {
     try {
       if (!isSilent) setLoading(true);
-      const paymentsRes = await fetch('http://localhost:8000/api/payments/');
+      const paymentsRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/payments/`);
       let paymentsData = [];
       if (paymentsRes.ok) paymentsData = await paymentsRes.json();
       setPayments(Array.isArray(paymentsData) ? paymentsData : []);
@@ -104,7 +104,7 @@ function StudentPayments() {
 
     setQuickPayStatus('Recording payment...');
     try {
-      const response = await fetch('http://localhost:8000/api/payment-history/', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/payment-history/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -124,7 +124,7 @@ function StudentPayments() {
 
         // If details modal is open for this student, update it
         if (selectedPayment && selectedPayment.id === quickPayPayment.id) {
-          const updatedRes = await fetch(`http://localhost:8000/api/payments/${quickPayPayment.id}/`);
+          const updatedRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/payments/${quickPayPayment.id}/`);
           if (updatedRes.ok) {
             const updatedData = await updatedRes.json();
             setSelectedPayment(updatedData);
@@ -148,7 +148,7 @@ function StudentPayments() {
   const handleDeletePayment = async (paymentId, studentName) => {
     if (window.confirm(`Are you sure you want to delete the payment profile for "${studentName}"? This will permanently delete the profile and all associated payment history.`)) {
       try {
-        const response = await fetch(`http://localhost:8000/api/payments/${paymentId}/`, {
+        const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/payments/${paymentId}/`, {
           method: 'DELETE'
         });
         if (response.ok) {
@@ -169,13 +169,13 @@ function StudentPayments() {
   const handleDeleteHistoryItem = async (historyId) => {
     if (window.confirm('Are you sure you want to delete this installment transaction?')) {
       try {
-        const response = await fetch(`http://localhost:8000/api/payment-history/${historyId}/`, {
+        const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/payment-history/${historyId}/`, {
           method: 'DELETE'
         });
         if (response.ok) {
           await fetchData();
           if (selectedPayment) {
-            const updatedRes = await fetch(`http://localhost:8000/api/payments/${selectedPayment.id}/`);
+            const updatedRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/payments/${selectedPayment.id}/`);
             if (updatedRes.ok) {
               const updatedData = await updatedRes.json();
               setSelectedPayment(updatedData);
@@ -1065,3 +1065,4 @@ function StudentPayments() {
 }
 
 export default StudentPayments;
+

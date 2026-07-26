@@ -19,7 +19,7 @@ function ManagerApproval() {
   const fetchStaffUsers = async (isSilent = false) => {
     try {
       if (!isSilent) setLoading(true);
-      const response = await fetch('http://localhost:8000/api/staff-users/');
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/staff-users/`);
       if (response.ok) {
         const data = await response.json();
         setStaffUsers(data);
@@ -36,7 +36,7 @@ function ManagerApproval() {
 
   const handleStatusChange = async (userId, newStatus) => {
     try {
-      const response = await fetch(`http://localhost:8000/api/staff-users/${userId}/`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/staff-users/${userId}/`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus })
@@ -57,7 +57,7 @@ function ManagerApproval() {
       if (newRole === 'Manager') {
         payload.place = 'All Centers';
       }
-      const response = await fetch(`http://localhost:8000/api/staff-users/${userId}/`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/staff-users/${userId}/`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -74,7 +74,7 @@ function ManagerApproval() {
 
   const handlePlaceChange = async (userId, newPlace) => {
     try {
-      const response = await fetch(`http://localhost:8000/api/staff-users/${userId}/`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/staff-users/${userId}/`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ place: newPlace })
@@ -92,7 +92,7 @@ function ManagerApproval() {
   const handleDeleteUser = async (userId, name) => {
     if (window.confirm(`Are you sure you want to delete the staff record for ${name}?`)) {
       try {
-        const response = await fetch(`http://localhost:8000/api/staff-users/${userId}/`, {
+        const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/staff-users/${userId}/`, {
           method: 'DELETE'
         });
         if (response.ok) {
@@ -258,3 +258,4 @@ function ManagerApproval() {
 }
 
 export default ManagerApproval;
+

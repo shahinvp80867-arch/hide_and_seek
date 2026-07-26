@@ -78,7 +78,7 @@ function ViewClassLogs() {
 
   const fetchLogs = async () => {
     try {
-      const response = await fetch('http://localhost:8000/api/class-logs/');
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/class-logs/`);
       if (!response.ok) throw new Error('Failed to fetch class logs');
       const data = await response.json();
       setLogs(data);
@@ -95,7 +95,7 @@ function ViewClassLogs() {
     if (!window.confirm('Are you sure you want to delete this class log?')) return;
 
     try {
-      const response = await fetch(`http://localhost:8000/api/class-logs/${id}/`, { method: 'DELETE' });
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/class-logs/${id}/`, { method: 'DELETE' });
       if (response.ok) {
         setLogs(logs.filter(log => log.id !== id));
         if (selectedLog && selectedLog.id === id) {
@@ -597,3 +597,4 @@ function ViewClassLogs() {
 }
 
 export default ViewClassLogs;
+

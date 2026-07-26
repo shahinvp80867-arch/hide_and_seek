@@ -39,7 +39,7 @@ function PaymentForm() {
 
   const fetchPaymentData = async (paymentId) => {
     try {
-      const response = await fetch(`http://localhost:8000/api/payments/${paymentId}/`);
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/payments/${paymentId}/`);
       if (response.ok) {
         const data = await response.json();
         setFormData(data);
@@ -83,8 +83,8 @@ function PaymentForm() {
     setStatus(isEditing ? 'Updating...' : 'Submitting...');
     try {
       const url = isEditing
-        ? `http://localhost:8000/api/payments/${id}/`
-        : 'http://localhost:8000/api/payments/';
+        ? `${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/payments/${id}/`
+        : `${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/payments/`;
       const method = isEditing ? 'PUT' : 'POST';
 
       const response = await fetch(url, {
@@ -350,3 +350,4 @@ function PaymentForm() {
 }
 
 export default PaymentForm;
+

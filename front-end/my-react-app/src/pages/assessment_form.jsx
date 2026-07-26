@@ -52,7 +52,7 @@ function AssessmentForm() {
 
   const fetchExistingAssessors = async () => {
     try {
-      const response = await fetch('http://localhost:8000/api/students/');
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/students/`);
       if (response.ok) {
         const data = await response.json();
         const assessors = [...new Set(data.map(s => s.assessed_by).filter(Boolean))];
@@ -65,7 +65,7 @@ function AssessmentForm() {
 
   const fetchStudentData = async (studentId) => {
     try {
-      const response = await fetch(`http://localhost:8000/api/students/${studentId}/`);
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/students/${studentId}/`);
       if (response.ok) {
         const data = await response.json();
         setFormData(data);
@@ -297,8 +297,8 @@ function AssessmentForm() {
     setStatus(isEditing ? 'Updating assessment...' : 'Submitting assessment...');
     try {
       const url = isEditing
-        ? `http://localhost:8000/api/students/${id}/`
-        : 'http://localhost:8000/api/students/';
+        ? `${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/students/${id}/`
+        : `${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/students/`;
       const method = isEditing ? 'PUT' : 'POST';
 
       const response = await fetch(url, {
@@ -974,3 +974,4 @@ function AssessmentForm() {
 }
 
 export default AssessmentForm;
+

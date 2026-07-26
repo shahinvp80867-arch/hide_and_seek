@@ -27,7 +27,7 @@ function BasicStudentForm() {
 
   const fetchStudentData = async (studentId) => {
     try {
-      const response = await fetch(`http://localhost:8000/api/basic-students/${studentId}/`);
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/basic-students/${studentId}/`);
       if (response.ok) {
         const data = await response.json();
         setFormData(data);
@@ -75,8 +75,8 @@ function BasicStudentForm() {
     setStatus(isEditing ? 'Updating...' : 'Submitting...');
     try {
       const url = isEditing
-        ? `http://localhost:8000/api/basic-students/${id}/`
-        : 'http://localhost:8000/api/basic-students/';
+        ? `${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/basic-students/${id}/`
+        : `${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/basic-students/`;
       const method = isEditing ? 'PUT' : 'POST';
 
       const response = await fetch(url, {
@@ -179,3 +179,4 @@ function BasicStudentForm() {
 }
 
 export default BasicStudentForm;
+

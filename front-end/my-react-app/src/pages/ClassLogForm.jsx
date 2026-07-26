@@ -37,7 +37,7 @@ function ClassLogForm() {
 
   const fetchExistingStudents = async () => {
     try {
-      const response = await fetch('http://localhost:8000/api/basic-students/');
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/basic-students/`);
       if (response.ok) {
         const data = await response.json();
         setExistingStudents(data);
@@ -49,7 +49,7 @@ function ClassLogForm() {
 
   const fetchLogData = async (logId) => {
     try {
-      const response = await fetch(`http://localhost:8000/api/class-logs/${logId}/`);
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/class-logs/${logId}/`);
       if (response.ok) {
         const data = await response.json();
         setFormData(data);
@@ -98,8 +98,8 @@ function ClassLogForm() {
     setStatus(isEditing ? 'Updating...' : 'Submitting...');
     try {
       const url = isEditing
-        ? `http://localhost:8000/api/class-logs/${id}/`
-        : 'http://localhost:8000/api/class-logs/';
+        ? `${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/class-logs/${id}/`
+        : `${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/class-logs/`;
       const method = isEditing ? 'PUT' : 'POST';
 
       const response = await fetch(url, {
@@ -272,3 +272,4 @@ function ClassLogForm() {
 }
 
 export default ClassLogForm;
+

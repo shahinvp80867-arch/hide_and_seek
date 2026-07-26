@@ -23,11 +23,11 @@ function ManagerDashboard() {
     if (!isSilent) setLoading(true);
     try {
       const [staffRes, studRes, basicRes, logRes, payRes] = await Promise.all([
-        fetch('http://localhost:8000/api/staff-users/'),
-        fetch('http://localhost:8000/api/students/'),
-        fetch('http://localhost:8000/api/basic-students/'),
-        fetch('http://localhost:8000/api/class-logs/'),
-        fetch('http://localhost:8000/api/payments/')
+        fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/staff-users/`),
+        fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/students/`),
+        fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/basic-students/`),
+        fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/class-logs/`),
+        fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/payments/`)
       ]);
 
       if (staffRes.ok) setStaffUsers(await staffRes.json());
@@ -448,3 +448,4 @@ function ManagerDashboard() {
 }
 
 export default ManagerDashboard;
+

@@ -26,7 +26,7 @@ function StaffDetails() {
   const fetchStaffData = async () => {
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:8000/api/staff-users/');
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/staff-users/`);
       if (response.ok) {
         setStaffUsers(await response.json());
       }
@@ -78,7 +78,7 @@ function StaffDetails() {
 
   const executeStatusChange = async (user, newStatus) => {
     try {
-      const response = await fetch(`http://localhost:8000/api/staff-users/${user.id}/`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/staff-users/${user.id}/`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus })
@@ -96,7 +96,7 @@ function StaffDetails() {
     try {
       const payload = { role: newRole };
       if (newRole === 'Manager') payload.place = 'All Centers';
-      const response = await fetch(`http://localhost:8000/api/staff-users/${user.id}/`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/staff-users/${user.id}/`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -112,7 +112,7 @@ function StaffDetails() {
 
   const executePlaceChange = async (user, newPlace) => {
     try {
-      const response = await fetch(`http://localhost:8000/api/staff-users/${user.id}/`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/staff-users/${user.id}/`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ place: newPlace })
@@ -129,7 +129,7 @@ function StaffDetails() {
   const handleDeleteUser = async (userId, name) => {
     if (window.confirm(`Delete staff record for ${name}?`)) {
       try {
-        const response = await fetch(`http://localhost:8000/api/staff-users/${userId}/`, { method: 'DELETE' });
+        const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/staff-users/${userId}/`, { method: 'DELETE' });
         if (response.ok) {
           triggerToast(`Staff record for ${name} deleted successfully.`);
           fetchStaffData();
@@ -146,7 +146,7 @@ function StaffDetails() {
     setEditStatusMsg('Saving changes...');
 
     try {
-      const response = await fetch(`http://localhost:8000/api/staff-users/${editingStaff.id}/`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/staff-users/${editingStaff.id}/`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(editingStaff)
@@ -679,3 +679,4 @@ function StaffDetails() {
 }
 
 export default StaffDetails;
+

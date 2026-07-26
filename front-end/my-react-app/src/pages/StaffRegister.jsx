@@ -56,7 +56,7 @@ function StaffRegister() {
 
     try {
       // 1. Pre-fetch existing staff users to check for duplicate username or email
-      const checkRes = await fetch('http://localhost:8000/api/staff-users/');
+      const checkRes = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/staff-users/`);
       if (checkRes.ok) {
         const existingUsers = await checkRes.json();
         
@@ -82,7 +82,7 @@ function StaffRegister() {
       setStatusMsg('Submitting registration request...');
 
       // 2. Submit new staff user
-      const response = await fetch('http://localhost:8000/api/staff-users/', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/staff-users/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
@@ -252,3 +252,4 @@ function StaffRegister() {
 }
 
 export default StaffRegister;
+

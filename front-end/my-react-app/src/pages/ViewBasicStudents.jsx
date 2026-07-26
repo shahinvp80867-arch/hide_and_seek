@@ -20,7 +20,7 @@ function ViewBasicStudents() {
 
   const fetchStudents = async () => {
     try {
-      const response = await fetch('http://localhost:8000/api/basic-students/');
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/basic-students/`);
       if (!response.ok) throw new Error('Failed to fetch basic students');
       const data = await response.json();
       setStudents(data);
@@ -36,7 +36,7 @@ function ViewBasicStudents() {
     if (!window.confirm('Are you sure you want to delete this student record?')) return;
 
     try {
-      const response = await fetch(`http://localhost:8000/api/basic-students/${id}/`, { method: 'DELETE' });
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/basic-students/${id}/`, { method: 'DELETE' });
       if (response.ok) {
         setStudents(students.filter(student => student.id !== id));
       } else {
@@ -161,3 +161,4 @@ function ViewBasicStudents() {
 }
 
 export default ViewBasicStudents;
+

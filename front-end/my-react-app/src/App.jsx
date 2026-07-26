@@ -35,7 +35,7 @@ function App() {
   useEffect(() => {
     if (currentUser?.role === 'Manager') {
       const fetchPendingCount = () => {
-        fetch('http://localhost:8000/api/staff-users/')
+        fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/staff-users/`)
           .then(res => res.json())
           .then(data => {
             if (Array.isArray(data)) {
@@ -340,3 +340,4 @@ function App() {
 }
 
 export default App;
+
