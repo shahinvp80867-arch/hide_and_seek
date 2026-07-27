@@ -556,6 +556,7 @@ textarea {
 
 .rating-table {
   width: 100%;
+  min-width: 650px; /* Force horizontal scroll on mobile */
   border-collapse: collapse;
 }
 
