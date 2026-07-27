@@ -243,11 +243,11 @@ function ManagerApproval() {
                               Reject
                             </button>
                           </>
-                        ) : (
+                        ) : user.role?.toLowerCase() !== 'manager' ? (
                           <button onClick={() => handleDeleteUser(user.id, user.full_name)} style={{ background: '#fee2e2', color: '#dc2626', border: 'none', borderRadius: '20px', padding: '6px 14px', fontSize: '12px', fontWeight: 'bold', cursor: 'pointer' }}>
                             Delete Account
                           </button>
-                        )}
+                        ) : null}
                       </div>
                     </td>
                   </tr>

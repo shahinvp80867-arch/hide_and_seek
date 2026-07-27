@@ -386,7 +386,7 @@ function StaffDetails() {
 
                       <td style={{ padding: '14px 16px', verticalAlign: 'middle', textAlign: 'center' }}>
                         <div style={{ display: 'flex', gap: '6px', justifyContent: 'center', alignItems: 'center' }}>
-                          {user.status !== 'Pending' && (
+                          {user.status !== 'Pending' && user.role?.toLowerCase() !== 'manager' && (
                             <button 
                               onClick={(e) => { e.stopPropagation(); setEditingStaff({ ...user }); }} 
                               style={{ background: '#fef3c7', color: '#d97706', border: '1px solid #fde68a', borderRadius: '20px', padding: '7px 16px', fontSize: '12px', fontWeight: '700', cursor: 'pointer', transition: 'all 0.2s' }}
@@ -404,11 +404,11 @@ function StaffDetails() {
                                 Reject
                               </button>
                             </>
-                          ) : (
+                          ) : user.role?.toLowerCase() !== 'manager' ? (
                             <button onClick={(e) => { e.stopPropagation(); handleDeleteUser(user.id, user.full_name); }} style={{ background: '#fee2e2', color: '#dc2626', border: 'none', borderRadius: '20px', padding: '7px 14px', fontSize: '12px', fontWeight: '700', cursor: 'pointer', transition: 'all 0.2s' }}>
                               Delete
                             </button>
-                          )}
+                          ) : null}
                         </div>
                       </td>
                     </tr>
