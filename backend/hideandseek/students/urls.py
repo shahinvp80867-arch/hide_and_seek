@@ -2,8 +2,8 @@ from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenRefreshView
 from .views import (
-    StudentViewSet, StudentClassLogViewSet, BasicStudentViewSet, 
-    StudentPaymentViewSet, PaymentHistoryViewSet, StaffUserViewSet, staff_login, create_superuser_endpoint
+    StudentViewSet, StudentClassLogViewSet, BasicStudentViewSet,
+    StudentPaymentViewSet, PaymentHistoryViewSet, StaffUserViewSet, staff_login, create_manager_account
 )
 
 router = DefaultRouter()
@@ -15,7 +15,7 @@ router.register(r'payment-history', PaymentHistoryViewSet)
 router.register(r'staff-users', StaffUserViewSet)
 
 urlpatterns = [
-    path('create-superuser/', create_superuser_endpoint, name='create-superuser'),
+    path('create-manager/', create_manager_account, name='create-manager'),
     path('staff-login/', staff_login, name='staff-login'),
     path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('', include(router.urls)),
