@@ -192,16 +192,21 @@ function ManagerApproval() {
                     </td>
 
                     <td>
-                      <select 
-                        value={user.role} 
-                        onChange={(e) => handleRoleChange(user.id, e.target.value)}
-                        style={{ padding: '6px 10px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '12px', fontWeight: 'bold', backgroundColor: '#f8fafc', color: '#2563eb' }}
-                      >
-                        <option value="Manager">Manager</option>
-                        <option value="Head">Head</option>
-                        <option value="Assessor">Assessor</option>
-                        <option value="Mentor">Mentor</option>
-                      </select>
+                      {user.role === 'Manager' ? (
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '6px 12px', borderRadius: '8px', background: '#ede9fe', color: '#7c3aed', fontSize: '12px', fontWeight: 'bold' }}>
+                          🔒 Manager
+                        </span>
+                      ) : (
+                        <select 
+                          value={user.role} 
+                          onChange={(e) => handleRoleChange(user.id, e.target.value)}
+                          style={{ padding: '6px 10px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '12px', fontWeight: 'bold', backgroundColor: '#f8fafc', color: '#2563eb' }}
+                        >
+                          <option value="Head">Head</option>
+                          <option value="Assessor">Assessor</option>
+                          <option value="Mentor">Mentor</option>
+                        </select>
+                      )}
                     </td>
 
                     <td>
