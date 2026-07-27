@@ -35,14 +35,6 @@ function StudentPayments() {
   });
   const [quickPayStatus, setQuickPayStatus] = useState('');
 
-  useEffect(() => {
-    fetchData();
-    const interval = setInterval(() => {
-      fetchData(true);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
   const fetchData = async (isSilent = false) => {
     try {
       if (!isSilent) setLoading(true);
@@ -56,6 +48,14 @@ function StudentPayments() {
       if (!isSilent) setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchData();
+    const interval = setInterval(() => {
+      fetchData(true);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   const openDetails = (payment) => {
     setSelectedPayment(payment);

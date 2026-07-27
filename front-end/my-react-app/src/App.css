@@ -17,6 +17,7 @@
   height: 100vh;
   position: sticky;
   top: 0;
+  overflow-y: auto;
 }
 
 .sidebar-header, .sidebar-brand {
@@ -396,6 +397,19 @@ textarea {
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
   overflow-y: auto;
   animation: slideUp 0.3s ease;
+}
+
+/* Fix for inline-styled modals on mobile to prevent top/bottom cutoff */
+@media (max-width: 768px) {
+  .responsive-modal-overlay {
+    align-items: flex-start !important;
+    padding: 16px !important;
+    overflow-y: auto !important;
+  }
+  .responsive-modal-content {
+    margin: auto !important;
+    max-height: none !important; /* let overlay handle scrolling if content is too tall */
+  }
 }
 
 .modal-header {

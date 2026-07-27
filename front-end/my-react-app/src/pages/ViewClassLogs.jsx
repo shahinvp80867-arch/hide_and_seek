@@ -68,15 +68,7 @@ function ViewClassLogs() {
     }, 400);
   };
 
-  useEffect(() => {
-    fetchLogs();
-    const interval = setInterval(() => {
-      fetchLogs();
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const fetchLogs = async () => {
+  async function fetchLogs() {
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/class-logs/`);
       if (!response.ok) throw new Error('Failed to fetch class logs');
@@ -88,7 +80,15 @@ function ViewClassLogs() {
     } finally {
       setLoading(false);
     }
-  };
+  }
+
+  useEffect(() => {
+    fetchLogs();
+    const interval = setInterval(() => {
+      fetchLogs();
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleDelete = async (e, id) => {
     e.stopPropagation();

@@ -10,15 +10,7 @@ function ViewBasicStudents() {
   
   const navigate = useNavigate();
 
-  useEffect(() => {
-    fetchStudents();
-    const interval = setInterval(() => {
-      fetchStudents();
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const fetchStudents = async () => {
+  async function fetchStudents() {
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/basic-students/`);
       if (!response.ok) throw new Error('Failed to fetch basic students');
@@ -30,7 +22,15 @@ function ViewBasicStudents() {
     } finally {
       setLoading(false);
     }
-  };
+  }
+
+  useEffect(() => {
+    fetchStudents();
+    const interval = setInterval(() => {
+      fetchStudents();
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleDelete = async (id) => {
     if (!window.confirm('Are you sure you want to delete this student record?')) return;

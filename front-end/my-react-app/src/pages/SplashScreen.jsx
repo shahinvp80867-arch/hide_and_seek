@@ -5,6 +5,7 @@ import './SplashScreen.css';
 const SplashScreen = ({ onComplete }) => {
   const navigate = useNavigate();
   const videoRef = useRef(null);
+  const [videoSrc, setVideoSrc] = React.useState('');
 
   const handleVideoEnd = () => {
     if (onComplete) onComplete();
@@ -12,7 +13,16 @@ const SplashScreen = ({ onComplete }) => {
   };
 
   useEffect(() => {
-    if (videoRef.current) {
+    // Determine which video to play based on screen width
+    if (window.innerWidth <= 768) {
+      setVideoSrc('/mobile_intro.mp4');
+    } else {
+      setVideoSrc('/intro.mp4');
+    }
+  }, []);
+
+  useEffect(() => {
+    if (videoSrc && videoRef.current) {
       const playPromise = videoRef.current.play();
       if (playPromise !== undefined) {
         playPromise.catch(error => {
@@ -21,22 +31,23 @@ const SplashScreen = ({ onComplete }) => {
         });
       }
     }
-  }, []);
+  }, [videoSrc]);
 
   return (
     <div className="splash-screen-container">
-      <video
-        ref={videoRef}
-        className="splash-video"
-        autoPlay
-        muted
-        playsInline
-        onEnded={handleVideoEnd}
-        disablePictureInPicture
-        controlsList="nodownload nofullscreen noremoteplayback"
-      >
-        <source src="/intro.mp4" type="video/mp4" />
-      </video>
+      {videoSrc && (
+        <video
+          ref={videoRef}
+          className="splash-video"
+          autoPlay
+          muted
+          playsInline
+          onEnded={handleVideoEnd}
+          disablePictureInPicture
+          controlsList="nodownload nofullscreen noremoteplayback"
+          src={videoSrc}
+        />
+      )}
     </div>
   );
 };

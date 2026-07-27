@@ -18,15 +18,7 @@ function ViewStudents() {
 
   const navigate = useNavigate();
 
-  useEffect(() => {
-    fetchStudents();
-    const interval = setInterval(() => {
-      fetchStudents();
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const fetchStudents = async () => {
+  async function fetchStudents() {
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/students/`);
       if (!response.ok) throw new Error('Failed to fetch students');
@@ -38,7 +30,15 @@ function ViewStudents() {
     } finally {
       setLoading(false);
     }
-  };
+  }
+
+  useEffect(() => {
+    fetchStudents();
+    const interval = setInterval(() => {
+      fetchStudents();
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   const openStudentDetails = (student) => {
     setSelectedStudent(student);

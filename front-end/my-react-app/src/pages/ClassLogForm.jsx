@@ -27,14 +27,6 @@ function ClassLogForm() {
   const navigate = useNavigate();
   const [existingStudents, setExistingStudents] = useState([]);
 
-  useEffect(() => {
-    fetchExistingStudents();
-    if (id) {
-      setIsEditing(true);
-      fetchLogData(id);
-    }
-  }, [id]);
-
   const fetchExistingStudents = async () => {
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/basic-students/`);
@@ -60,6 +52,14 @@ function ClassLogForm() {
       setStatus('Network error while loading class log data.');
     }
   };
+
+  useEffect(() => {
+    fetchExistingStudents();
+    if (id) {
+      setIsEditing(true);
+      fetchLogData(id);
+    }
+  }, [id]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;

@@ -18,13 +18,6 @@ function BasicStudentForm() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (id) {
-      setIsEditing(true);
-      fetchStudentData(id);
-    }
-  }, [id]);
-
   const fetchStudentData = async (studentId) => {
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/basic-students/${studentId}/`);
@@ -51,6 +44,13 @@ function BasicStudentForm() {
       setStatus('Network error while loading student data.');
     }
   };
+
+  useEffect(() => {
+    if (id) {
+      setIsEditing(true);
+      fetchStudentData(id);
+    }
+  }, [id]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;

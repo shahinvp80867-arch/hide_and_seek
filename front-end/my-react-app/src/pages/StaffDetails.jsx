@@ -12,17 +12,6 @@ function StaffDetails() {
   const [confirmModal, setConfirmModal] = useState(null); // Verification popup box state
   const navigate = useNavigate();
 
-  useEffect(() => {
-    fetchStaffData();
-  }, []);
-
-  const triggerToast = (msg) => {
-    setToastMessage(msg);
-    setTimeout(() => {
-      setToastMessage(null);
-    }, 3500);
-  };
-
   const fetchStaffData = async () => {
     setLoading(true);
     try {
@@ -35,6 +24,17 @@ function StaffDetails() {
     } finally {
       setLoading(false);
     }
+  };
+
+  useEffect(() => {
+    fetchStaffData();
+  }, []);
+
+  const triggerToast = (msg) => {
+    setToastMessage(msg);
+    setTimeout(() => {
+      setToastMessage(null);
+    }, 3500);
   };
 
   // Open verification popup box for role change
@@ -417,14 +417,14 @@ function StaffDetails() {
 
       {/* EDIT STAFF ACCOUNT MODAL */}
       {editingStaff && (
-        <div style={{
-          position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh',
+        <div className="responsive-modal-overlay" style={{
+          position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
           backgroundColor: 'rgba(15, 23, 42, 0.7)', backdropFilter: 'blur(8px)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: '20px'
+          display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: '16px'
         }} onClick={() => setEditingStaff(null)}>
-          <div style={{
+          <div className="responsive-modal-content" style={{
             background: 'white', borderRadius: '24px', maxWidth: '650px', width: '100%',
-            maxHeight: '90vh', overflowY: 'auto', padding: '35px', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.3)',
+            maxHeight: '100%', overflowY: 'auto', padding: '24px', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.3)',
             border: '1px solid #e2e8f0', position: 'relative'
           }} onClick={(e) => e.stopPropagation()}>
             
@@ -588,14 +588,14 @@ function StaffDetails() {
 
       {/* DETAILED STAFF PROFILE MODAL */}
       {selectedStaff && (
-        <div style={{
-          position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh',
+        <div className="responsive-modal-overlay" style={{
+          position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
           backgroundColor: 'rgba(15, 23, 42, 0.7)', backdropFilter: 'blur(8px)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: '20px'
+          display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: '16px'
         }} onClick={() => setSelectedStaff(null)}>
-          <div style={{
+          <div className="responsive-modal-content" style={{
             background: 'white', borderRadius: '24px', maxWidth: '650px', width: '100%',
-            maxHeight: '90vh', overflowY: 'auto', padding: '35px', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.3)',
+            maxHeight: '100%', overflowY: 'auto', padding: '24px', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.3)',
             border: '1px solid #e2e8f0', position: 'relative'
           }} onClick={(e) => e.stopPropagation()}>
             

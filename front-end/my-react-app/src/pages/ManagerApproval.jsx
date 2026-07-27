@@ -8,14 +8,6 @@ function ManagerApproval() {
   const [activeTab, setActiveTab] = useState('Pending'); // Pending or Approved
   const navigate = useNavigate();
 
-  useEffect(() => {
-    fetchStaffUsers();
-    const interval = setInterval(() => {
-      fetchStaffUsers(true);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
   const fetchStaffUsers = async (isSilent = false) => {
     try {
       if (!isSilent) setLoading(true);
@@ -33,6 +25,14 @@ function ManagerApproval() {
       if (!isSilent) setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchStaffUsers();
+    const interval = setInterval(() => {
+      fetchStaffUsers(true);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleStatusChange = async (userId, newStatus) => {
     try {
@@ -128,7 +128,7 @@ function ManagerApproval() {
           <button 
             onClick={() => setActiveTab('Pending')}
             style={{
-              padding: '10px 20px', borderRadius: '50px', border: 'none', fontSize: '13px', fontWeight: 'bold', cursor: 'pointer',
+              padding: '10px 20px', borderRadius: '50px', fontSize: '13px', fontWeight: 'bold', cursor: 'pointer',
               background: activeTab === 'Pending' ? '#fff7ed' : '#f8fafc',
               color: activeTab === 'Pending' ? '#c2410c' : '#64748b',
               border: activeTab === 'Pending' ? '1px solid #ffedd5' : '1px solid #e2e8f0'
@@ -138,7 +138,7 @@ function ManagerApproval() {
           <button 
             onClick={() => setActiveTab('Approved')}
             style={{
-              padding: '10px 20px', borderRadius: '50px', border: 'none', fontSize: '13px', fontWeight: 'bold', cursor: 'pointer',
+              padding: '10px 20px', borderRadius: '50px', fontSize: '13px', fontWeight: 'bold', cursor: 'pointer',
               background: activeTab === 'Approved' ? '#f0fdf4' : '#f8fafc',
               color: activeTab === 'Approved' ? '#15803d' : '#64748b',
               border: activeTab === 'Approved' ? '1px solid #dcfce7' : '1px solid #e2e8f0'

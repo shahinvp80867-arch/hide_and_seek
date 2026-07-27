@@ -34,23 +34,15 @@ function AssessmentForm() {
   });
 
   const [status, setStatus] = useState('');
-  const [isEditing, setIsEditing] = useState(false);
   const [pdfStudent, setPdfStudent] = useState(null); // The student currently being printed
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const { id } = useParams();
+  const isEditing = !!id;
   const navigate = useNavigate();
 
   const [existingAssessors, setExistingAssessors] = useState([]);
 
-  useEffect(() => {
-    fetchExistingAssessors();
-    if (id) {
-      setIsEditing(true);
-      fetchStudentData(id);
-    }
-  }, [id]);
-
-  const fetchExistingAssessors = async () => {
+  async function fetchExistingAssessors() {
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/students/`);
       if (response.ok) {
@@ -61,9 +53,9 @@ function AssessmentForm() {
     } catch (error) {
       console.error('Failed to fetch existing assessors', error);
     }
-  };
+  }
 
-  const fetchStudentData = async (studentId) => {
+  async function fetchStudentData(studentId) {
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/students/${studentId}/`);
       if (response.ok) {
@@ -75,7 +67,14 @@ function AssessmentForm() {
     } catch (error) {
       setStatus('Network error while loading student data.');
     }
-  };
+  }
+
+  useEffect(() => {
+    fetchExistingAssessors();
+    if (id) {
+      fetchStudentData(id);
+    }
+  }, [id]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;

@@ -30,13 +30,6 @@ function PaymentForm() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (id) {
-      setIsEditing(true);
-      fetchPaymentData(id);
-    }
-  }, [id]);
-
   const fetchPaymentData = async (paymentId) => {
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api'}/payments/${paymentId}/`);
@@ -50,6 +43,13 @@ function PaymentForm() {
       setStatus('Network error while loading payment data.');
     }
   };
+
+  useEffect(() => {
+    if (id) {
+      setIsEditing(true);
+      fetchPaymentData(id);
+    }
+  }, [id]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
