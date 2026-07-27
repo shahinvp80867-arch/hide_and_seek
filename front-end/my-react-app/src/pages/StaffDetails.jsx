@@ -342,20 +342,26 @@ function StaffDetails() {
                       </td>
 
                       <td style={{ padding: '14px 16px', verticalAlign: 'middle' }}>
-                        <select 
-                          value={user.role} 
-                          onClick={(e) => e.stopPropagation()}
-                          onChange={(e) => { e.stopPropagation(); requestRoleChange(user, e.target.value); }}
-                          style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '12px', fontWeight: '700', backgroundColor: '#f8fafc', color: '#2563eb', cursor: 'pointer', outline: 'none' }}
-                        >
-                          <option value="Head">Director</option>
-                          <option value="Assessor">Assessor</option>
-                          <option value="Mentor">Mentor</option>
-                        </select>
+                        {user.role?.toLowerCase() === 'manager' ? (
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '6px 12px', borderRadius: '8px', background: '#ede9fe', color: '#7c3aed', fontSize: '12px', fontWeight: 'bold' }}>
+                            🔒 Manager
+                          </span>
+                        ) : (
+                          <select 
+                            value={user.role} 
+                            onClick={(e) => e.stopPropagation()}
+                            onChange={(e) => { e.stopPropagation(); requestRoleChange(user, e.target.value); }}
+                            style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '12px', fontWeight: '700', backgroundColor: '#f8fafc', color: '#2563eb', cursor: 'pointer', outline: 'none' }}
+                          >
+                            <option value="Head">Director</option>
+                            <option value="Assessor">Assessor</option>
+                            <option value="Mentor">Mentor</option>
+                          </select>
+                        )}
                       </td>
 
                       <td style={{ padding: '14px 16px', verticalAlign: 'middle' }}>
-                        {user.role === 'Manager' ? (
+                        {user.role?.toLowerCase() === 'manager' ? (
                           <span style={{ fontSize: '12px', fontWeight: 'bold', color: '#94a3b8' }}>-</span>
                         ) : (
                           <select 
@@ -623,11 +629,11 @@ function StaffDetails() {
                 <h2 style={{ margin: '0 0 4px 0', fontSize: '22px', fontWeight: '800', color: '#0f172a' }}>{selectedStaff.full_name}</h2>
                 <div style={{ fontSize: '14px', color: '#64748b', marginBottom: '10px' }}>@{selectedStaff.username}</div>
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: '11px', fontWeight: '800', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '6px', backgroundColor: selectedStaff.role === 'Manager' ? '#ef4444' : selectedStaff.role === 'Head' ? '#f59e0b' : selectedStaff.role === 'Assessor' ? '#3b82f6' : '#10b981', color: 'white' }}>
+                  <span style={{ fontSize: '11px', fontWeight: '800', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '6px', backgroundColor: selectedStaff.role?.toLowerCase() === 'manager' ? '#ef4444' : selectedStaff.role === 'Head' ? '#f59e0b' : selectedStaff.role === 'Assessor' ? '#3b82f6' : '#10b981', color: 'white' }}>
                     {selectedStaff.role}
                   </span>
                   <span style={{ fontSize: '11px', fontWeight: '700', padding: '4px 10px', borderRadius: '6px', backgroundColor: '#e2e8f0', color: '#334155' }}>
-                    📍 {selectedStaff.role === 'Manager' ? 'All Centers' : selectedStaff.place}
+                    📍 {selectedStaff.role?.toLowerCase() === 'manager' ? 'All Centers' : selectedStaff.place}
                   </span>
                   <span style={{ fontSize: '11px', fontWeight: '700', padding: '4px 10px', borderRadius: '6px', backgroundColor: selectedStaff.status === 'Approved' ? '#dcfce7' : selectedStaff.status === 'Pending' ? '#ffedd5' : '#fee2e2', color: selectedStaff.status === 'Approved' ? '#15803d' : selectedStaff.status === 'Pending' ? '#c2410c' : '#dc2626' }}>
                     {selectedStaff.status}

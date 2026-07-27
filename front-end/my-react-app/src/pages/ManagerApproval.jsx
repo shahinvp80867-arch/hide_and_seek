@@ -192,7 +192,7 @@ function ManagerApproval() {
                     </td>
 
                     <td>
-                      {user.role === 'Manager' ? (
+                      {user.role?.toLowerCase() === 'manager' ? (
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '6px 12px', borderRadius: '8px', background: '#ede9fe', color: '#7c3aed', fontSize: '12px', fontWeight: 'bold' }}>
                           🔒 Manager
                         </span>
@@ -210,7 +210,7 @@ function ManagerApproval() {
                     </td>
 
                     <td>
-                      {user.role === 'Manager' ? (
+                      {user.role?.toLowerCase() === 'manager' ? (
                         <span style={{ fontSize: '12px', fontWeight: 'bold', color: '#64748b' }}>-</span>
                       ) : (
                         <select 
