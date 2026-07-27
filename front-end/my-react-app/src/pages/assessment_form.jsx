@@ -350,36 +350,38 @@ function AssessmentForm() {
     return (
       <div className="assessment-section">
         <h3>{title} {isRequired && <span style={{color: 'red'}}>*</span>}</h3>
-        <table className="rating-table">
-          <thead>
-            <tr>
-              <th style={{ width: '40%', textAlign: 'left' }}>Skill</th>
-              {headers.map((h, idx) => <th key={idx}>{h}</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {skills.map(skill => (
-              <tr key={skill.id}>
-                <td>{skill.label}</td>
-                {headers.map((h, idx) => {
-                  const rating = typeof h === 'number' ? h : idx + 1;
-                  return (
-                    <td key={rating} style={{ textAlign: 'center' }}>
-                      <input 
-                        type="radio" 
-                        name={skill.id} 
-                        required={isRequired}
-                        checked={formData[skill.id] === rating} 
-                        onChange={() => handleRatingChange(skill.id, rating)} 
-                        style={{ width: '18px', height: '18px', cursor: 'pointer' }} 
-                      />
-                    </td>
-                  );
-                })}
+        <div className="table-responsive">
+          <table className="rating-table">
+            <thead>
+              <tr>
+                <th style={{ width: '40%', textAlign: 'left' }}>Skill</th>
+                {headers.map((h, idx) => <th key={idx}>{h}</th>)}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {skills.map(skill => (
+                <tr key={skill.id}>
+                  <td>{skill.label}</td>
+                  {headers.map((h, idx) => {
+                    const rating = typeof h === 'number' ? h : idx + 1;
+                    return (
+                      <td key={rating} style={{ textAlign: 'center' }}>
+                        <input 
+                          type="radio" 
+                          name={skill.id} 
+                          required={isRequired}
+                          checked={formData[skill.id] === rating} 
+                          onChange={() => handleRatingChange(skill.id, rating)} 
+                          style={{ width: '18px', height: '18px', cursor: 'pointer' }} 
+                        />
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     );
   };
