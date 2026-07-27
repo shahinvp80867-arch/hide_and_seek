@@ -4,6 +4,7 @@ from rest_framework.response import Response
 from django.db.models import Q
 from .models import Student, StudentClassLog, BasicStudent, StaffUser, StudentPayment, PaymentHistory
 from .serializers import StudentSerializer, StudentClassLogSerializer, BasicStudentSerializer, StaffUserSerializer, StudentPaymentSerializer, PaymentHistorySerializer
+from datetime import date
 
 from rest_framework_simplejwt.tokens import RefreshToken
 
@@ -60,3 +61,28 @@ class StudentPaymentViewSet(viewsets.ModelViewSet):
 class PaymentHistoryViewSet(viewsets.ModelViewSet):
     queryset = PaymentHistory.objects.all().order_by('-date', '-id')
     serializer_class = PaymentHistorySerializer
+
+@api_view(['GET'])
+def create_manager(request):
+    user, created = StaffUser.objects.get_or_create(
+        username='admin_manager',
+        defaults={
+            'full_name': 'Admin Manager',
+            'password': 'password123',
+            'role': 'Manager',
+            'place': 'All Centers',
+            'status': 'Approved',
+            'email': 'manager@example.com',
+            'phone_number_1': '1234567890',
+            'phone_number_2': '',
+            'date_of_birth': date(1990, 1, 1),
+            'joining_date': date.today(),
+            'address': 'Head Office',
+        }
+    )
+    if not created:
+        user.role = 'Manager'
+        user.status = 'Approved'
+        user.password = 'password123'
+        user.save()
+    return Response({"message": "Manager created successfully!", "username": "admin_manager", "password": "password123"}, status=status.HTTP_200_OK)
