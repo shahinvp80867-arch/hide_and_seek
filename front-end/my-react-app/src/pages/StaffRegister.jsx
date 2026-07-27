@@ -161,18 +161,29 @@ function StaffRegister() {
             </div>
           </div>
 
-          {/* Section 2: Center Location */}
-          <h3 style={{ fontSize: '15px', color: '#0ba355', borderBottom: '2px solid #f1f5f9', paddingBottom: '8px', marginBottom: '20px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>2. Assigned Center Location</h3>
+          {/* Section 2: Role & Center Location */}
+          <h3 style={{ fontSize: '15px', color: '#0ba355', borderBottom: '2px solid #f1f5f9', paddingBottom: '8px', marginBottom: '20px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>2. Role & Assigned Center Location</h3>
 
-          <div style={{ marginBottom: '25px' }}>
-            <label style={{ display: 'block', marginBottom: '6px', fontSize: '13px', fontWeight: '600', color: '#475569' }}>Offline Center / Online <span style={{color: 'red'}}>*</span></label>
-            <select name="place" value={formData.place} onChange={handleChange} required style={{ width: '100%', padding: '12px 15px', borderRadius: '10px', border: '1px solid #cbd5e1', fontSize: '14px', outline: 'none', backgroundColor: 'white' }}>
-              <option value="Online">Online</option>
-              <option value="Calicut">Calicut</option>
-              <option value="Narikkuni">Narikkuni</option>
-              <option value="Palolithazham">Palolithazham</option>
-              <option value="Ellettil Vattoly">Ellettil Vattoly</option>
-            </select>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '25px' }}>
+            <div>
+              <label style={{ display: 'block', marginBottom: '6px', fontSize: '13px', fontWeight: '600', color: '#475569' }}>Role <span style={{color: 'red'}}>*</span></label>
+              <select name="role" value={formData.role} onChange={handleChange} required style={{ width: '100%', padding: '12px 15px', borderRadius: '10px', border: '1px solid #cbd5e1', fontSize: '14px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box' }}>
+                <option value="Manager">Manager</option>
+                <option value="Head">Head</option>
+                <option value="Assessor">Assessor</option>
+                <option value="Mentor">Mentor</option>
+              </select>
+            </div>
+            <div>
+              <label style={{ display: 'block', marginBottom: '6px', fontSize: '13px', fontWeight: '600', color: '#475569' }}>Offline Center / Online <span style={{color: 'red'}}>*</span></label>
+              <select name="place" value={formData.place} onChange={handleChange} required style={{ width: '100%', padding: '12px 15px', borderRadius: '10px', border: '1px solid #cbd5e1', fontSize: '14px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box' }}>
+                <option value="Online">Online</option>
+                <option value="Calicut">Calicut</option>
+                <option value="Narikkuni">Narikkuni</option>
+                <option value="Palolithazham">Palolithazham</option>
+                <option value="Ellettil Vattoly">Ellettil Vattoly</option>
+              </select>
+            </div>
           </div>
 
           {/* Section 3: Contact & Personal Details */}
