@@ -3,7 +3,7 @@ from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenRefreshView
 from .views import (
     StudentViewSet, StudentClassLogViewSet, BasicStudentViewSet, 
-    StudentPaymentViewSet, PaymentHistoryViewSet, StaffUserViewSet, staff_login
+    StudentPaymentViewSet, PaymentHistoryViewSet, StaffUserViewSet, staff_login, create_superuser_endpoint
 )
 
 router = DefaultRouter()
@@ -15,6 +15,7 @@ router.register(r'payment-history', PaymentHistoryViewSet)
 router.register(r'staff-users', StaffUserViewSet)
 
 urlpatterns = [
+    path('create-superuser/', create_superuser_endpoint, name='create-superuser'),
     path('staff-login/', staff_login, name='staff-login'),
     path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('', include(router.urls)),

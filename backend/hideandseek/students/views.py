@@ -60,3 +60,16 @@ class StudentPaymentViewSet(viewsets.ModelViewSet):
 class PaymentHistoryViewSet(viewsets.ModelViewSet):
     queryset = PaymentHistory.objects.all().order_by('-date', '-id')
     serializer_class = PaymentHistorySerializer
+
+@api_view(['GET'])
+def create_superuser_endpoint(request):
+    from django.contrib.auth.models import User
+    try:
+        user, created = User.objects.get_or_create(username='liveadmin')
+        user.set_password('AdminLive123!')
+        user.is_superuser = True
+        user.is_staff = True
+        user.save()
+        return Response({"message": "Superuser created successfully!", "username": "liveadmin", "password": "AdminLive123!"}, status=status.HTTP_200_OK)
+    except Exception as e:
+        return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
