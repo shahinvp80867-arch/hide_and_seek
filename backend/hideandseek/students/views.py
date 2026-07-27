@@ -60,39 +60,3 @@ class StudentPaymentViewSet(viewsets.ModelViewSet):
 class PaymentHistoryViewSet(viewsets.ModelViewSet):
     queryset = PaymentHistory.objects.all().order_by('-date', '-id')
     serializer_class = PaymentHistorySerializer
-
-@api_view(['GET'])
-def create_manager_account(request):
-    from datetime import date
-    try:
-        user, created = StaffUser.objects.get_or_create(
-            username='manager',
-            defaults={
-                'full_name': 'Manager',
-                'password': 'managerpassword',
-                'role': 'Manager',
-                'place': 'All Centers',
-                'status': 'Approved',
-                'email': 'manager@hideandseek.com',
-                'phone_number_1': '0000000000',
-                'phone_number_2': '',
-                'date_of_birth': date(1990, 1, 1),
-                'joining_date': date.today(),
-                'address': 'Head Office',
-            }
-        )
-        if not created:
-            user.password = 'managerpassword'
-            user.role = 'Manager'
-            user.status = 'Approved'
-            user.place = 'All Centers'
-            user.save()
-        return Response({
-            "message": "Manager account ready!",
-            "username": "manager",
-            "password": "managerpassword",
-            "role": "Manager",
-            "status": "Approved"
-        }, status=status.HTTP_200_OK)
-    except Exception as e:
-        return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
